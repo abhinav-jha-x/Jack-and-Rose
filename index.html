@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="Jack and Rose invite you to celebrate their wedding. A luxury digital invitation and romantic storybook of their love." />
+  <meta name="keywords" content="Abhi San wedding, luxury wedding invitation, Indian wedding, Abhi and San" />
+  <meta name="author" content="Jack and Rose" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Jack and Rose — Wedding Celebration" />
+  <meta property="og:description" content="You are cordially invited to celebrate the wedding of Jack and Rose. A journey of love, tradition, and forever." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/cover-photo.jpg" />
+  <meta property="og:locale" content="en_IN" />
+
+  <title>Jack and Rose — The Wedding Celebration</title>
+
+  <!-- Favicon (simple monogram using emoji fallback + CSS) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ========== LOADING SCREEN ========== -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-monogram">J &amp; R</div>
+      <div class="loader-bar"><span></span></div>
+      <p class="loader-text">Preparing your invitation...</p>
+    </div>
+  </div>
+
+  <!-- ========== OPENING INVITATION CARD ========== -->
+  <div id="invitation-overlay" class="invitation-overlay">
+    <div class="invitation-card" id="invitation-card">
+      <div class="invitation-cover" id="invitation-cover">
+        <div class="cover-ornament top-left"></div>
+        <div class="cover-ornament top-right"></div>
+        <div class="cover-ornament bottom-left"></div>
+        <div class="cover-ornament bottom-right"></div>
+
+        <div class="cover-content">
+          <div class="cover-monogram">
+            <span class="mono-a">J</span>
+            <span class="mono-amp">&amp;</span>
+            <span class="mono-s">R</span>
+          </div>
+
+          <div class="cover-photo-frame">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80" alt="Jack and Rose" class="cover-photo" id="cover-photo" />
+          </div>
+
+          <p class="cover-together">Together with their families</p>
+          <h1 class="cover-title">The Wedding Celebration of</h1>
+          <h2 class="cover-names">Jack <span>&amp;</span> Rose</h2>
+          <div class="cover-divider">
+            <span></span><i></i><span></span>
+          </div>
+          <p class="cover-date" id="cover-date">[WEDDING DATE]</p>
+          <p class="cover-venue" id="cover-venue">[VENUE NAME]</p>
+          <p class="cover-location" id="cover-location">[CITY, STATE]</p>
+          <p class="cover-invite">You are cordially invited to celebrate our special day</p>
+        </div>
+
+        <div class="cover-tap">
+          <span>TAP THE COVER TO OPEN</span>
+          <div class="tap-arrow">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Petals container for opening animation -->
+    <div id="petals-container" class="petals-container"></div>
+  </div>
+
+  <!-- ========== MAIN WEBSITE ========== -->
+  <div id="main-site" class="main-site">
+    <!-- Navigation -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a href="#story" class="header-logo">
+          <span class="logo-mono">J &amp; R</span>
+        </a>
+
+        <nav class="desktop-nav" id="desktop-nav">
+          <ul>
+            <li><a href="#story" data-section="story">Prologue</a></li>
+            <li><a href="#events" data-section="events">Schedule</a></li>
+            <li><a href="#c2" data-section="c2">Mark of Love</a></li>
+            <li><a href="#c2b" data-section="c2b">Beginning</a></li>
+            <li><a href="#c3" data-section="c3">Promise</a></li>
+            <li><a href="#c4" data-section="c4">Forever</a></li>
+            <li><a href="#c5" data-section="c5">Travel</a></li>
+            <li><a href="#c6" data-section="c6">Dress</a></li>
+            <li><a href="#c7" data-section="c7">RSVP</a></li>
+          </ul>
+        </nav>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav">
+      <div class="mobile-nav-inner">
+        <div class="mobile-nav-header">
+          <span class="logo-mono">J &amp; R</span>
+          <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close menu">&times;</button>
+        </div>
+        <ul>
+          <li><a href="#story">Prologue — Our Story</a></li>
+          <li><a href="#events">Schedule — Events</a></li>
+          <li><a href="#c2">Chapter 1 — The Mark of Love</a></li>
+          <li><a href="#c2b">Chapter 2 — The Beginning Act</a></li>
+          <li><a href="#c3">Chapter 3 — The Sacred Promise</a></li>
+          <li><a href="#c4">Chapter 4 — Forever Starts Now</a></li>
+          <li><a href="#c5">Chapter 5 — Travel &amp; Stay</a></li>
+          <li><a href="#c6">Chapter 6 — Dress Guide</a></li>
+          <li><a href="#c7">Chapter 7 — RSVP</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Music Control (fixed) -->
+    <button class="music-toggle" id="music-toggle" aria-label="Toggle music">
+      <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </button>
+
+    <!-- ========== SECTION 01: PROLOGUE ========== -->
+    <section id="story" class="section section-story">
+      <div class="section-label">PROLOGUE — THE BEGINNING OF FOREVER</div>
+      <div class="container">
+        <h2 class="section-heading reveal">Every Love Story Has a Beginning...</h2>
+        
+        <div class="story-hero reveal">
+          <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1400&q=80" alt="Jack and Rose together" class="story-hero-img" loading="lazy" />
+        </div>
+
+        <div class="story-intro reveal">
+          <p>In a world of fleeting moments, some stories are written slowly — in quiet glances, shared laughter, and the gentle certainty that grows between two hearts. This is the story of Jack and Rose.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-image">
+              <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80" alt="First meeting" loading="lazy" />
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-label">The First Glance</span>
+              <h3>Where It All Began</h3>
+              <p>Two paths crossed in the most unexpected of ways. What started as a simple conversation became the beginning of something neither of them could have imagined — a connection that felt both brand new and deeply familiar.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reverse reveal">
+            <div class="timeline-image">
+              <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80" alt="Special memories" loading="lazy" />
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-label">Growing Together</span>
+              <h3>Moments That Matter</h3>
+              <p>Through late-night talks, shared dreams, and the quiet comfort of simply being together, Abhi and San discovered that love is not found in grand gestures alone — it lives in the everyday moments that become extraordinary when shared.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-image">
+              <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80" alt="The proposal" loading="lazy" />
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-label">The Promise</span>
+              <h3>A Question Asked</h3>
+              <p>With hearts full of certainty and eyes full of hope, one beautiful question was asked — and answered with a joy that will echo through every chapter of their lives together.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 02: SCHEDULE ========== -->
+    <section id="events" class="section section-events">
+      <div class="section-label">SCHEDULE</div>
+      <div class="container">
+        <h2 class="section-heading reveal">A Celebration to Remember</h2>
+        <p class="section-subheading reveal">Join us as we celebrate love, tradition, and the beginning of forever across these beautiful days.</p>
+
+        <div class="events-grid">
+          <!-- Event 1 -->
+          <article class="event-card reveal">
+            <div class="event-image">
+              <img src="https://images.unsplash.com/photo-1606800052052-a08af7148863?w=600&q=80" alt="Haldi Ceremony" loading="lazy" />
+              <div class="event-icon">🌼</div>
+            </div>
+            <div class="event-body">
+              <h3>Haldi Ceremony</h3>
+              <div class="event-meta">
+                <span class="event-date" data-event="haldi-date">[DATE]</span>
+                <span class="event-time" data-event="haldi-time">[TIME]</span>
+              </div>
+              <p class="event-venue" data-event="haldi-venue">[VENUE]</p>
+              <p class="event-desc">A joyous ritual of turmeric, laughter, and blessings as we prepare for the sacred union ahead.</p>
+            </div>
+          </article>
+
+          <!-- Event 2 -->
+          <article class="event-card reveal">
+            <div class="event-image">
+              <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600&q=80" alt="Mehendi Ceremony" loading="lazy" />
+              <div class="event-icon">🌿</div>
+            </div>
+            <div class="event-body">
+              <h3>Mehendi Ceremony</h3>
+              <div class="event-meta">
+                <span class="event-date" data-event="mehendi-date">[DATE]</span>
+                <span class="event-time" data-event="mehendi-time">[TIME]</span>
+              </div>
+              <p class="event-venue" data-event="mehendi-venue">[VENUE]</p>
+              <p class="event-desc">Intricate patterns of henna, music, and the warmth of loved ones as beauty meets tradition.</p>
+            </div>
+          </article>
+
+          <!-- Event 3 -->
+          <article class="event-card reveal">
+            <div class="event-image">
+              <img src="https://images.unsplash.com/photo-1519167758481-83f15083b6c3?w=600&q=80" alt="Sangeet Night" loading="lazy" />
+              <div class="event-icon">💃</div>
+            </div>
+            <div class="event-body">
+              <h3>Sangeet Night</h3>
+              <div class="event-meta">
+                <span class="event-date" data-event="sangeet-date">[DATE]</span>
+                <span class="event-time" data-event="sangeet-time">[TIME]</span>
+              </div>
+              <p class="event-venue" data-event="sangeet-venue">[VENUE]</p>
+              <p class="event-desc">An evening of music, dance, and pure celebration as both families come together in joy.</p>
+            </div>
+          </article>
+
+          <!-- Event 4 -->
+          <article class="event-card reveal">
+            <div class="event-image">
+              <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="Wedding Ceremony" loading="lazy" />
+              <div class="event-icon">💍</div>
+            </div>
+            <div class="event-body">
+              <h3>Wedding Ceremony</h3>
+              <div class="event-meta">
+                <span class="event-date" data-event="wedding-date">[DATE]</span>
+                <span class="event-time" data-event="wedding-time">[TIME]</span>
+              </div>
+              <p class="event-venue" data-event="wedding-venue">[VENUE]</p>
+              <p class="event-desc">The sacred moment when two souls become one, surrounded by the blessings of family and friends.</p>
+            </div>
+          </article>
+
+          <!-- Event 5 -->
+          <article class="event-card reveal">
+            <div class="event-image">
+              <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&q=80" alt="Reception" loading="lazy" />
+              <div class="event-icon">✨</div>
+            </div>
+            <div class="event-body">
+              <h3>Reception</h3>
+              <div class="event-meta">
+                <span class="event-date" data-event="reception-date">[DATE]</span>
+                <span class="event-time" data-event="reception-time">[TIME]</span>
+              </div>
+              <p class="event-venue" data-event="reception-venue">[VENUE]</p>
+              <p class="event-desc">An evening of elegance, celebration, and heartfelt toasts as we begin our forever together.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 03: THE MARK OF LOVE ========== -->
+    <section id="c2" class="section section-monogram">
+      <div class="section-label">CHAPTER 1</div>
+      <div class="container">
+        <h2 class="section-heading reveal">The Mark of Love</h2>
+        <p class="section-subheading reveal">A symbol of two hearts becoming one</p>
+
+        <div class="monogram-showcase reveal">
+          <div class="monogram-large">
+            <div class="mono-circle">
+              <span class="mono-letter left">J</span>
+              <span class="mono-ampersand">&amp;</span>
+              <span class="mono-letter right">R</span>
+            </div>
+            <div class="mono-ornament">
+              <svg viewBox="0 0 200 20" class="ornament-line">
+                <path d="M0,10 Q50,0 100,10 T200,10" fill="none" stroke="currentColor" stroke-width="1"/>
+              </svg>
+            </div>
+            <p class="mono-names">Jack &amp; Rose</p>
+            <p class="mono-date" id="mono-date">[WEDDING DATE]</p>
+          </div>
+        </div>
+
+        <div class="identity-grid reveal">
+          <div class="identity-item">
+            <div class="identity-icon">🕊️</div>
+            <h4>Two Souls</h4>
+            <p>United in love, faith, and the promise of a shared future.</p>
+          </div>
+          <div class="identity-item">
+            <div class="identity-icon">🌿</div>
+            <h4>One Journey</h4>
+            <p>Walking side by side through every season of life.</p>
+          </div>
+          <div class="identity-item">
+            <div class="identity-icon">💍</div>
+            <h4>Forever Bound</h4>
+            <p>A sacred promise sealed with love and devotion.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 04: THE BEGINNING ACT ========== -->
+    <section id="c2b" class="section section-gallery">
+      <div class="section-label">CHAPTER 2</div>
+      <div class="container">
+        <h2 class="section-heading reveal">Where Our Forever Began</h2>
+        <p class="section-subheading reveal">A scrapbook of moments that led us here</p>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item large reveal" data-caption="The first of many adventures">
+            <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=900&q=80" alt="Couple moment 1" loading="lazy" />
+            <figcaption>The first of many adventures</figcaption>
+          </figure>
+          <figure class="gallery-item reveal" data-caption="Quiet moments, loud hearts">
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&q=80" alt="Couple moment 2" loading="lazy" />
+            <figcaption>Quiet moments, loud hearts</figcaption>
+          </figure>
+          <figure class="gallery-item reveal" data-caption="Dancing through life">
+            <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=600&q=80" alt="Couple moment 3" loading="lazy" />
+            <figcaption>Dancing through life</figcaption>
+          </figure>
+          <figure class="gallery-item reveal" data-caption="A love written in laughter">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80" alt="Couple moment 4" loading="lazy" />
+            <figcaption>A love written in laughter</figcaption>
+          </figure>
+          <figure class="gallery-item wide reveal" data-caption="Hand in hand, always">
+            <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=900&q=80" alt="Couple moment 5" loading="lazy" />
+            <figcaption>Hand in hand, always</figcaption>
+          </figure>
+          <figure class="gallery-item reveal" data-caption="The promise of forever">
+            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80" alt="Couple moment 6" loading="lazy" />
+            <figcaption>The promise of forever</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ========== SECTION 07: THE SACRED PROMISE ========== -->
+    <section id="c3" class="section section-promise">
+      <div class="promise-bg">
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1600&q=80" alt="Sacred moment" loading="lazy" />
+        <div class="promise-overlay"></div>
+      </div>
+      <div class="container promise-content">
+        <div class="section-label light">CHAPTER 5</div>
+        <h2 class="section-heading light reveal">Two Souls, One Promise</h2>
+        <blockquote class="promise-quote reveal">
+          “Two hearts, two journeys, one beautiful promise — to walk together through every chapter of life.”
+        </blockquote>
+        <p class="promise-text reveal">In the presence of family, friends, and the blessings of tradition, we will make a sacred vow — to love, honour, and cherish one another for all the days of our lives.</p>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 08: FOREVER STARTS NOW ========== -->
+    <section id="c4" class="section section-countdown">
+      <div class="countdown-bg">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1600&q=80" alt="Celebration" loading="lazy" />
+        <div class="countdown-overlay"></div>
+      </div>
+      <div class="container countdown-content">
+        <div class="section-label light">CHAPTER 6</div>
+        <h2 class="section-heading light reveal">And So, Forever Begins...</h2>
+        <p class="countdown-names reveal">Jack &amp; Rose</p>
+        <p class="countdown-date reveal" id="countdown-date-display">[WEDDING DATE]</p>
+
+        <div class="countdown-timer reveal" id="countdown-timer">
+          <div class="countdown-unit">
+            <span class="countdown-value" id="days">00</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="hours">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="minutes">00</span>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="seconds">00</span>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+
+        <p class="countdown-message reveal" id="countdown-message">Until we say "I do"</p>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 09: TRAVEL & STAY ========== -->
+    <section id="c5" class="section section-travel">
+      <div class="section-label">CHAPTER 7</div>
+      <div class="container">
+        <h2 class="section-heading reveal">Getting Here</h2>
+        <p class="section-subheading reveal">Everything you need to join us on our special day</p>
+
+        <div class="travel-grid">
+          <div class="travel-venue reveal">
+            <div class="venue-image">
+              <img src="https://images.unsplash.com/photo-1519167758481-83f15083b6c3?w=800&q=80" alt="Wedding Venue" loading="lazy" />
+            </div>
+            <div class="venue-info">
+              <h3 id="venue-name">[VENUE NAME]</h3>
+              <p class="venue-address" id="venue-address">[FULL VENUE ADDRESS]</p>
+              <p class="venue-city" id="venue-city">[CITY, STATE]</p>
+              <a href="#" class="btn btn-gold" id="directions-btn" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+          </div>
+
+          <div class="travel-details">
+            <div class="travel-card reveal">
+              <div class="travel-icon">✈️</div>
+              <h4>Nearest Airport</h4>
+              <p id="airport-info">[NEAREST AIRPORT NAME]</p>
+              <p class="travel-note">Approximately [X] km from the venue</p>
+            </div>
+            <div class="travel-card reveal">
+              <div class="travel-icon">🚂</div>
+              <h4>Nearest Railway</h4>
+              <p id="railway-info">[NEAREST RAILWAY STATION]</p>
+              <p class="travel-note">Approximately [X] km from the venue</p>
+            </div>
+            <div class="travel-card reveal">
+              <div class="travel-icon">🏨</div>
+              <h4>Stay Recommendations</h4>
+              <p>Several comfortable hotels and guest houses are available near the venue. We recommend booking early.</p>
+              <p class="travel-note" id="stay-contact">For assistance: [CONTACT NUMBER / EMAIL]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 10: DRESS GUIDE ========== -->
+    <section id="c6" class="section section-dress">
+      <div class="section-label">CHAPTER 8</div>
+      <div class="container">
+        <h2 class="section-heading reveal">Dress to Celebrate</h2>
+        <p class="section-subheading reveal">Embrace the colours of our celebration</p>
+
+        <div class="dress-intro reveal">
+          <p>We invite you to join us in traditional Indian attire that reflects the joy and elegance of our wedding. Soft pastels, rich jewel tones, and our wedding palette are all welcome.</p>
+        </div>
+
+        <div class="dress-grid">
+          <div class="dress-card reveal">
+            <div class="dress-image">
+              <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600&q=80" alt="Women's attire" loading="lazy" />
+            </div>
+            <div class="dress-body">
+              <h3>For Her</h3>
+              <p>Elegant sarees, lehengas, or anarkalis in blush, ivory, sage, dusty rose, or soft gold. Traditional jewellery and graceful draping are encouraged.</p>
+            </div>
+          </div>
+          <div class="dress-card reveal">
+            <div class="dress-image">
+              <img src="https://images.unsplash.com/photo-1606800052052-a08af7148863?w=600&q=80" alt="Men's attire" loading="lazy" />
+            </div>
+            <div class="dress-body">
+              <h3>For Him</h3>
+              <p>Classic sherwanis, kurtas with elegant bottoms, or bandhgalas in cream, champagne, soft brown, or muted greens. A touch of gold is always welcome.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dress-palette reveal">
+          <p>Inspired by our palette:</p>
+          <div class="mini-swatches">
+            <span style="background:#FFFDF8" title="Ivory"></span>
+            <span style="background:#D6B779" title="Champagne"></span>
+            <span style="background:#F3DDE0" title="Blush"></span>
+            <span style="background:#D9A7A7" title="Dusty Rose"></span>
+            <span style="background:#B8C6B0" title="Sage"></span>
+            <span style="background:#806B5C" title="Soft Brown"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 11: RSVP ========== -->
+    <section id="c7" class="section section-rsvp">
+      <div class="section-label">CHAPTER 9</div>
+      <div class="container">
+        <h2 class="section-heading reveal">We Would Love to Celebrate With You</h2>
+        <p class="section-subheading reveal">Please let us know if you will be joining us</p>
+
+        <form class="rsvp-form reveal" id="rsvp-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guest-name">Guest Name *</label>
+              <input type="text" id="guest-name" name="name" required placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+              <label for="guest-phone">Phone Number *</label>
+              <input type="tel" id="guest-phone" name="phone" required placeholder="+91 XXXXX XXXXX" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guest-email">Email Address</label>
+              <input type="email" id="guest-email" name="email" placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="guest-count">Number of Guests *</label>
+              <input type="number" id="guest-count" name="guests" min="1" max="10" value="1" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Which Events Will You Attend?</label>
+            <div class="checkbox-group">
+              <label class="checkbox-label"><input type="checkbox" name="events" value="haldi" /> Haldi</label>
+              <label class="checkbox-label"><input type="checkbox" name="events" value="mehendi" /> Mehendi</label>
+              <label class="checkbox-label"><input type="checkbox" name="events" value="sangeet" /> Sangeet</label>
+              <label class="checkbox-label"><input type="checkbox" name="events" value="wedding" /> Wedding</label>
+              <label class="checkbox-label"><input type="checkbox" name="events" value="reception" /> Reception</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="dietary">Dietary Preferences</label>
+            <input type="text" id="dietary" name="dietary" placeholder="Vegetarian, allergies, etc." />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Special Message</label>
+            <textarea id="message" name="message" rows="3" placeholder="Share a wish or note with us..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-accept" name="response" value="accept">Joyfully Accepts</button>
+            <button type="submit" class="btn btn-decline" name="response" value="decline">Regretfully Declines</button>
+          </div>
+        </form>
+
+        <div class="rsvp-success" id="rsvp-success">
+          <div class="success-icon">💌</div>
+          <h3>Thank You</h3>
+          <p id="success-message">Your response has been received with love.</p>
+          <p class="success-note">Your presence will make our celebration even more special.</p>
+        </div>
+
+        <p class="rsvp-closing reveal">Your presence will make our celebration even more special.</p>
+      </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-monogram">J &amp; R</div>
+        <p class="footer-names">Jack &amp; Rose</p>
+        <p class="footer-date" id="footer-date">[WEDDING DATE]</p>
+        <p class="footer-venue" id="footer-venue">[VENUE NAME] · [CITY]</p>
+
+        <nav class="footer-nav">
+          <a href="#story">Story</a>
+          <a href="#events">Events</a>
+          <a href="#c6">Countdown</a>
+          <a href="#c7">Travel</a>
+          <a href="#c9">RSVP</a>
+        </nav>
+
+        <blockquote class="footer-quote">
+          “Some stories are written in the stars. Ours begins with a promise of forever.”
+        </blockquote>
+
+        <p class="footer-credit">Made with Love — SR SERVICES</p>
+      </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 19V5M5 12l7-7 7 7"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    <img src="" alt="" id="lightbox-img" />
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
+  <!-- Audio element (placeholder - replace with actual music file) -->
+  <audio id="bg-music" loop preload="none">
+    <source src="assets/music/wedding-instrumental.mp3" type="audio/mpeg" />
+    <!-- Fallback: soft royalty-free placeholder note -->
+  </audio>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
